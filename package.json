@@ -1,21 +1,28 @@
 {
   "name": "trophypulse-discordbot",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "",
   "main": "index.js",
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
-    "start": "node dist/index.js"
+    "start": "node dist/index.js",
+    "deploy": "tsx src/deploy-commands.ts"
   },
   "keywords": [],
   "type": "commonjs",
   "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "@supabase/supabase-js": "^2.121.0",
+    "cors": "^2.8.6",
     "discord.js": "^14.29.0",
     "dotenv": "^18.0.10",
+    "express": "^5.3.0",
     "typescript": "^7.1.2"
   },
   "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
     "tsx": "^4.23.16"
   }
