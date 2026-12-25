@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
+
 import {
   Client,
   Collection,
@@ -8,7 +9,9 @@ import {
   type SlashCommandBuilder
 } from 'discord.js'
 import 'dotenv/config'
-import { BotCommand, BotEvent } from './types/bot'
+
+import type { BotCommand, BotEvent } from './types/bot'
+import { startApiServer } from './api/server'
 
 const token = process.env.DISCORD_BOT_TOKEN
 if (!token) {
@@ -96,6 +99,7 @@ async function bootstrap(): Promise<void> {
   await loadCommands()
   await loadEvents()
   await client.login(token)
+  await startApiServer()
 }
 
 bootstrap().catch((err) => {
